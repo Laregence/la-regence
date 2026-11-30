@@ -8,6 +8,7 @@ const {
   active = "",
   ogImage = "/og-image.jpg",
   noScroll = false, // ✅ NEW
+  noindex = false, // true : page exclue de Google
 } = Astro.props;
 // Canonical dynamique (utilise astro.config.site si défini)
 const canonical = Astro.site
@@ -20,12 +21,12 @@ const ogImageUrl = Astro.site
 
 // Liens du menu latéral (version ordinateur)
 const navItems = [
-  { key: "carte", href: "/menu", label: "Carte" },
-  { key: "boissons", href: "/boissons", label: "Boissons" },
-  { key: "la-regence", href: "/la-regence", label: "La Régence", noTranslate: true },
-  { key: "contact", href: "/contact", label: "Contact" },
+  { key: "carte", href: "/menu/", label: "Carte" },
+  { key: "boissons", href: "/boissons/", label: "Boissons" },
+  { key: "la-regence", href: "/la-regence/", label: "La Régence", noTranslate: true },
+  { key: "contact", href: "/contact/", label: "Contact" },
   ...(SHOW_BON_CADEAU ? [{ key: "bon-cadeau", href: "/bon-cadeau/", label: "Bon cadeau" }] : []),
-  { key: "recrutement", href: "/recrutement", label: "Recrutement" },
+  { key: "recrutement", href: "/recrutement/", label: "Recrutement" },
 ];
 const year = new Date().getFullYear();
 ---
@@ -45,6 +46,7 @@ const year = new Date().getFullYear();
   <title>{title}</title>
   <meta name="description" content={description} />
 
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
   <link rel="canonical" href={canonical} />
   <meta property="og:url" content={canonical} />
   <meta property="og:title" content={title} />
