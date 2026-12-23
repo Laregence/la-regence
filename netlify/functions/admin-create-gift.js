@@ -6,7 +6,7 @@ import {
 } from "../lib/gift.js";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const MODES = ["CB", "Espèces", "Chèque", "Autre"];
+const MODES = ["CB", "Espèces", "Chèque", "Chèques-Vacances", "Autre"];
 const clean = (v, max) => String(v ?? "").trim().slice(0, max);
 
 export async function handler(event) {
