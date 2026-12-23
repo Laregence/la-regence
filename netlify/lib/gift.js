@@ -269,7 +269,7 @@ export async function sendVoucherEmails(bon, { notifyAdmin = true, onlyTo } = {}
           <span style="display:inline-block;background:#25471f;color:#F5EFE6;padding:10px 18px;border-radius:10px;font-family:Arial,sans-serif;font-weight:bold;letter-spacing:1px">${e(bon.code)}</span>
         </p>
         <p style="font-size:13px;color:#555">Valable jusqu'au ${expire}, utilisable en une ou plusieurs fois. Réservez votre table sur
-        <a href="https://laregencemdm.fr/reservation" style="color:#25471f">laregencemdm.fr/reservation</a> ou au 05 58 85 92 72.</p>
+        <a href="https://laregencemdm.fr/reservation/" style="color:#25471f">laregencemdm.fr/reservation</a> ou au 05 58 85 92 72.</p>
         <p>À très bientôt,<br/>L'équipe de La Régence</p>`),
       attachment,
     }));

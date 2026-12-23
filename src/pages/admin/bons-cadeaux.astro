@@ -37,6 +37,63 @@ const description = "Suivi et validation des bons cadeaux.";
         <!-- Stats -->
         <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-3 text-left"></div>
 
+        <!-- Vente au comptoir -->
+        <details id="comptoir" class="mt-6 rounded-2xl soft-border bg-white/50 text-left overflow-hidden">
+          <summary class="cursor-pointer px-4 py-3 font-limelight text-xl text-brand hover:bg-white/40 transition">
+            + Bon vendu au comptoir
+          </summary>
+          <form id="comptoir-form" class="px-4 pb-4 space-y-3">
+            <p class="text-sm text-slate-600">
+              Encaissez d'abord le montant en caisse, puis créez le bon ici : le PDF à imprimer se télécharge aussitôt.
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <label class="block">
+                <span class="text-xs uppercase text-slate-500">Montant (€) *</span>
+                <input name="montant" type="number" inputmode="numeric" min="10" max="500" step="1" required
+                  class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-3 py-2 text-lg" />
+              </label>
+              <label class="block">
+                <span class="text-xs uppercase text-slate-500">Payé en *</span>
+                <select name="mode_paiement" required
+                  class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-3 py-2 text-lg">
+                  <option>CB</option>
+                  <option>Espèces</option>
+                  <option>Chèque</option>
+                  <option>Autre</option>
+                </select>
+              </label>
+              <label class="block">
+                <span class="text-xs uppercase text-slate-500">Nom de l'acheteur *</span>
+                <input name="acheteur_nom" type="text" maxlength="80" required
+                  class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-3 py-2" />
+              </label>
+              <label class="block">
+                <span class="text-xs uppercase text-slate-500">Email de l'acheteur *</span>
+                <input name="acheteur_email" type="email" maxlength="120" required
+                  class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-3 py-2" />
+              </label>
+              <label class="block">
+                <span class="text-xs uppercase text-slate-500">Offert à (facultatif)</span>
+                <input name="beneficiaire_nom" type="text" maxlength="80"
+                  class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-3 py-2" />
+              </label>
+              <label class="block">
+                <span class="text-xs uppercase text-slate-500">Petit mot (facultatif)</span>
+                <input name="message" type="text" maxlength="300"
+                  class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-3 py-2" />
+              </label>
+            </div>
+            <p class="text-xs text-slate-500">Le bon est aussi envoyé par email à l'acheteur.</p>
+            <div class="flex items-center justify-end gap-3">
+              <p id="comptoir-msg" class="text-sm"></p>
+              <button type="submit"
+                class="font-limelight bg-brand text-white px-5 py-2.5 rounded-xl hover:bg-[var(--color-copper)] transition">
+                Créer le bon et télécharger le PDF
+              </button>
+            </div>
+          </form>
+        </details>
+
         <!-- Recherche + filtres -->
         <div class="mt-6 rounded-2xl soft-border bg-white/50 p-4 text-left">
           <input id="search" type="search" placeholder="Code (REG-…), nom ou email"
@@ -154,8 +211,9 @@ const description = "Suivi et validation des bons cadeaux.";
           mid.appendChild(p);
         };
         line("Pour :", [b.beneficiaire_nom, b.beneficiaire_email && `(${b.beneficiaire_email})`].filter(Boolean).join(" "));
-        line("De :", `${b.acheteur_nom} (${b.acheteur_email})`);
+        line("De :", b.acheteur_email ? `${b.acheteur_nom} (${b.acheteur_email})` : b.acheteur_nom);
         line("Acheté le :", b.paye_le ? dateFR(b.paye_le) : `${dateFR(b.created_at)} (non payé)`);
+        line("Vente :", b.origine === "comptoir" ? `au comptoir${b.mode_paiement ? " · " + b.mode_paiement : ""}` : "en ligne (Stripe)");
         line("Valable jusqu'au :", b.expire_le && dateFR(b.expire_le));
         if (b.message) line("Mot :", `« ${b.message} »`);
 
@@ -221,6 +279,7 @@ const description = "Suivi et validation des bons cadeaux.";
           }
           btn("Télécharger le PDF", "border-brand text-brand hover:bg-brand hover:text-white", (el) => downloadPdf(b, el));
           btn("Renvoyer l'email", "border-brand text-brand hover:bg-brand hover:text-white", (el) => resend(b, el));
+          btn("Modifier l'email", "border-brand text-brand hover:bg-brand hover:text-white", (el) => editEmail(b, el));
         }
 
         art.append(left, mid, actions);
@@ -269,7 +328,7 @@ const description = "Suivi et validation des bons cadeaux.";
       const fresh = bons.find((x) => x.id === b.id);
       const last = [...(fresh?.bons_cadeaux_utilisations || [])]
         .sort((x, y) => y.created_at.localeCompare(x.created_at))[0];
-      if (last) {
+      if (last && (b.acheteur_email || (b.envoyer_au_beneficiaire && b.beneficiaire_email))) {
         try { await callAdmin("usage_email", b, { utilisation_id: last.id }); }
         catch (e) { alert("Déduction enregistrée, mais l'email au client n'a pas pu partir : " + e.message); }
       }
@@ -296,19 +355,91 @@ const description = "Suivi et validation des bons cadeaux.";
       return out;
     }
 
+    async function savePdf(b) {
+      const { base64, filename } = await callAdmin("pdf", b);
+      const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+      const a = Object.assign(document.createElement("a"), { href: url, download: filename });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+    }
+
     async function downloadPdf(b, el) {
       const label = el.textContent;
       el.disabled = true; el.textContent = "…";
-      try {
-        const { base64, filename } = await callAdmin("pdf", b);
-        const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
-        const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
-        const a = Object.assign(document.createElement("a"), { href: url, download: filename });
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 5000);
-      } catch (e) { alert("Erreur : " + e.message); }
+      try { await savePdf(b); } catch (e) { alert("Erreur : " + e.message); }
       el.disabled = false; el.textContent = label;
     }
+
+    // ---------- Correction d'une adresse email ----------
+    async function editEmail(b, el) {
+      const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // Si le bon est envoyé au bénéficiaire, on peut corriger l'une ou l'autre adresse
+      let champ = "acheteur";
+      if (b.envoyer_au_beneficiaire && b.beneficiaire_email) {
+        champ = confirm(
+          `Ce bon a été envoyé à 2 adresses :\n` +
+          `• acheteur : ${b.acheteur_email}\n• bénéficiaire : ${b.beneficiaire_email}\n\n` +
+          `OK = corriger l'adresse du BÉNÉFICIAIRE\nAnnuler = corriger celle de l'ACHETEUR`
+        ) ? "beneficiaire" : "acheteur";
+      }
+      const actuel = champ === "beneficiaire" ? b.beneficiaire_email : b.acheteur_email;
+      const saisie = prompt(`Nouvelle adresse email (${champ}) :`, actuel || "");
+      if (saisie === null) return;
+      const email = saisie.trim().toLowerCase();
+      if (!EMAIL_RE.test(email)) return alert("Adresse email invalide.");
+      if (email === (actuel || "").toLowerCase()) return;
+      const renvoyer = confirm(`Remplacer ${actuel} par ${email} ?\n\nOK = enregistrer ET renvoyer le bon à la nouvelle adresse\nAnnuler = ne rien changer`);
+      if (!renvoyer) return;
+
+      const label = el.textContent;
+      el.disabled = true; el.textContent = "…";
+      try {
+        await callAdmin("update_email", b, { champ, email });
+        alert(`Adresse corrigée et bon renvoyé à ${email}.`);
+        await load();
+        search.value = b.code;
+        render();
+      } catch (e) { alert("Erreur : " + e.message); el.disabled = false; el.textContent = label; }
+    }
+
+    // ---------- Vente au comptoir ----------
+    $("comptoir-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const form = e.currentTarget;
+      const fd = Object.fromEntries(new FormData(form));
+      const montant = Number(fd.montant);
+      const msg = $("comptoir-msg");
+      if (!confirm(`Créer un bon de ${euros(montant * 100)} payé en ${fd.mode_paiement} pour ${fd.acheteur_nom} ?\n\nVérifiez que le montant a bien été encaissé en caisse.`)) return;
+
+      const submit = form.querySelector("button[type=submit]");
+      submit.disabled = true;
+      msg.className = "text-sm text-slate-600";
+      msg.textContent = "Création…";
+      try {
+        const { data } = await supabase.auth.getSession();
+        const res = await fetch("/.netlify/functions/admin-create-gift", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${data.session?.access_token}` },
+          body: JSON.stringify({ ...fd, montant }),
+        });
+        const out = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(out.error || "Erreur");
+
+        await savePdf(out.bon);
+        msg.className = "text-sm text-green-800";
+        msg.textContent = `Bon ${out.bon.code} créé ✓` +
+          (out.emailError ? " — l'email n'a pas pu partir (PDF téléchargé)." : ` — envoyé à ${fd.acheteur_email}.`);
+        form.reset();
+        await load();
+        search.value = out.bon.code;
+        render();
+      } catch (err) {
+        msg.className = "text-sm text-red-700";
+        msg.textContent = "Erreur : " + err.message;
+      }
+      submit.disabled = false;
+    });
 
     async function resend(b, el) {
       const dest = [b.acheteur_email, b.envoyer_au_beneficiaire && b.beneficiaire_email].filter(Boolean).join(" et ");
