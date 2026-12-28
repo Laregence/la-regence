@@ -325,36 +325,39 @@
 
 
         /*
-         * Vérifie si un abonnement existe
+         * Renouvelle l'abonnement : l'ancien peut
+         * être expiré sans que l'iPad le signale
          */
 
-        let subscription =
+        const oldSubscription =
           await registration
             .pushManager
             .getSubscription();
 
 
+        const oldEndpoint =
+          oldSubscription?.endpoint;
 
-        /*
-         * Création du nouvel abonnement
-         */
 
-        if (!subscription) {
+        if (oldSubscription) {
 
-          subscription =
-            await registration
-              .pushManager
-              .subscribe({
-
-                userVisibleOnly:
-                  true,
-
-                applicationServerKey:
-                  urlBase64ToUint8Array(
-                    VAPID_PUBLIC_KEY
-                  ),
-              });
+          await oldSubscription.unsubscribe();
         }
+
+
+        const subscription =
+          await registration
+            .pushManager
+            .subscribe({
+
+              userVisibleOnly:
+                true,
+
+              applicationServerKey:
+                urlBase64ToUint8Array(
+                  VAPID_PUBLIC_KEY
+                ),
+            });
 
 
 
@@ -378,6 +381,7 @@
 
               body: JSON.stringify({
   subscription: subscription,
+  oldEndpoint: oldEndpoint,
   userAgent: navigator.userAgent,
 }),
             }
@@ -397,8 +401,9 @@
         if (!response.ok) {
 
           throw new Error(
-            result.error ||
-            "Impossible d'enregistrer les notifications."
+            (result.error ||
+            "Impossible d'enregistrer les notifications.") +
+            (result.details ? " — " + String(result.details).slice(0, 200) : "")
           );
         }
 
@@ -409,7 +414,7 @@
          */
 
         notificationStatus.textContent =
-          "✓ Notifications activées sur cette caisse.";
+          "✓ Caisse enregistrée. Une notification de test vient d'être envoyée : elle doit s'afficher.";
 
 
         notificationStatus.style.color =

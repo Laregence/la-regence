@@ -32,6 +32,10 @@ export async function handler(event) {
 
     const subscriptions = await subscriptionsResponse.json();
 
+    if (!subscriptionsResponse.ok) {
+      throw new Error(`Lecture des abonnements impossible : ${JSON.stringify(subscriptions)}`);
+    }
+
     const notificationPayload = JSON.stringify({
       title: payload.title || "Nouvelle réservation",
       body: payload.body || "Une nouvelle demande est à traiter.",
@@ -40,9 +44,29 @@ export async function handler(event) {
 
     const results = await Promise.allSettled(
       subscriptions.map((row) =>
-        webpush.sendNotification(row.subscription, notificationPayload)
+        webpush.sendNotification(row.subscription, notificationPayload, { urgency: "high" })
       )
     );
+
+    for (const [i, result] of results.entries()) {
+      if (result.status === "fulfilled") continue;
+
+      const { id, user_agent } = subscriptions[i];
+      const { statusCode, body, message } = result.reason;
+      console.error("Push refusé :", id, user_agent, statusCode, body || message);
+
+      // 404 / 410 : l'appareil n'est plus abonné, on retire la ligne.
+      if (statusCode === 404 || statusCode === 410) {
+        const deletion = await fetch(`${supabaseUrl}/rest/v1/push_subscriptions?id=eq.${id}`, {
+          method: "DELETE",
+          headers: {
+            apikey: supabaseSecretKey,
+            Authorization: `Bearer ${supabaseSecretKey}`,
+          },
+        });
+        if (!deletion.ok) console.error("Suppression abonnement échouée :", id, deletion.status);
+      }
+    }
 
     return {
       statusCode: 200,
