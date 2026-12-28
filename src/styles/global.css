@@ -8,6 +8,8 @@
   --color-brand-contrast: #ffffff;
 
   /* === Nouveaux tokens === */
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+  --color-copper-ink: #8a5f1f;  /* cuivre des textes sur beige (contraste 4,9) */
   --color-copper: #a3742c;     /* cuivre (barres, hover, accents) */
   --color-bg-alt: #ead9c2;     /* beige alternatif (si besoin) */
 }

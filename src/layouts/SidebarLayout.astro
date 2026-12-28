@@ -76,6 +76,12 @@ const year = new Date().getFullYear();
     "postalCode": "40000",
     "addressCountry": "FR"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.8913,
+    "longitude": -0.5016
+  },
+  "hasMap": "https://maps.google.com/?cid=16718329063437531493",
   "servesCuisine": [
     "Cuisine française",
     "Brasserie"
@@ -182,7 +188,7 @@ const year = new Date().getFullYear();
                 href={item.href}
                 aria-current={active === item.key ? "page" : undefined}
                 class={`block py-2 text-[15px] font-medium uppercase tracking-[0.28em] transition-colors
-                  ${active === item.key ? "text-[var(--color-bg)]" : "text-[#c9974a]"}`}
+                  ${active === item.key ? "text-[var(--color-bg)]" : "text-[#d9ac63]"}`}
               >
                 {item.noTranslate
                   ? <span translate="no" class="notranslate">{item.label}</span>
@@ -196,7 +202,7 @@ const year = new Date().getFullYear();
       <a
         href="/reservation/"
         class="mt-7 block w-[180px] border-y-[1.5px] border-[var(--color-copper)] py-4 text-center
-               text-[15px] font-bold uppercase tracking-[0.28em] text-[#c9974a]"
+               text-[15px] font-bold uppercase tracking-[0.28em] text-[#d9ac63]"
       >
         Réserver
       </a>
@@ -204,7 +210,7 @@ const year = new Date().getFullYear();
       <div class="mt-8 flex justify-center gap-3">
         <a href="https://www.instagram.com/la_regence_mdm/" target="_blank" rel="noopener"
            aria-label="Instagram"
-           class="w-11 h-11 rounded-xl border-[1.5px] border-[#c9974a] text-[#c9974a] flex items-center justify-center">
+           class="w-11 h-11 rounded-xl border-[1.5px] border-[#d9ac63] text-[#d9ac63] flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
             <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
             <circle cx="12" cy="12" r="4"></circle>
@@ -213,7 +219,7 @@ const year = new Date().getFullYear();
         </a>
         <a href="https://www.facebook.com/LaRegenceMDM/" target="_blank" rel="noopener"
            aria-label="Facebook"
-           class="w-11 h-11 rounded-xl border-[1.5px] border-[#c9974a] text-[#c9974a] flex items-center justify-center">
+           class="w-11 h-11 rounded-xl border-[1.5px] border-[#d9ac63] text-[#d9ac63] flex items-center justify-center">
           <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
             <path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.6V11H8v3.4h2.5V21H14v-6.6h2.5l.5-3.4h-3V9.2c0-.4.3-.7.6-.7z"></path>
           </svg>
@@ -223,10 +229,10 @@ const year = new Date().getFullYear();
 
     <!-- BAS : mention + copyright -->
     <div class="flex-shrink-0 font-nour">
-      <p class="text-center text-[12px] font-semibold uppercase tracking-[0.22em] leading-loose text-[#c9974a]">
+      <p class="text-center text-[12px] font-semibold uppercase tracking-[0.22em] leading-loose text-[#d9ac63]">
         Bar · Restaurant · Brasserie
       </p>
-      <footer class="mt-4 w-full border-t border-[#c9974a]/60 py-4 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-[#c9974a]">
+      <footer class="mt-4 w-full border-t border-[#d9ac63]/60 py-4 text-center text-[12px] font-semibold uppercase tracking-[0.22em] text-[#d9ac63]">
         © <span translate="no" class="notranslate">La Régence</span> {year}<br />
         <a href="/mentions-legales/" class="inline-block mt-1 hover:text-[var(--color-bg)] transition-colors">Mentions légales</a>
       </footer>
@@ -263,7 +269,7 @@ const year = new Date().getFullYear();
               class={`block py-[7px] text-[15px] font-medium uppercase tracking-[0.28em] transition-colors
                 ${active === item.key
                   ? "text-[var(--color-bg)]"
-                  : "text-[#c9974a] hover:text-[var(--color-bg)]"}`}
+                  : "text-[#d9ac63] hover:text-[var(--color-bg)]"}`}
             >
               {item.noTranslate
                 ? <span translate="no" class="notranslate">{item.label}</span>
@@ -278,7 +284,7 @@ const year = new Date().getFullYear();
     <a
       href="/reservation/"
       class="mt-8 block w-[160px] border-y-[1.5px] border-[var(--color-copper)] py-4 text-center
-             text-[15px] font-bold uppercase tracking-[0.28em] text-[#c9974a]
+             text-[15px] font-bold uppercase tracking-[0.28em] text-[#d9ac63]
              hover:text-[var(--color-bg)] transition-colors"
     >
       Réserver
@@ -288,7 +294,7 @@ const year = new Date().getFullYear();
     <div class="mt-9 flex justify-center gap-3">
       <a href="https://www.instagram.com/la_regence_mdm/" target="_blank" rel="noopener"
          aria-label="Instagram"
-         class="w-11 h-11 rounded-xl border-[1.5px] border-[#c9974a] text-[#c9974a] flex items-center justify-center
+         class="w-11 h-11 rounded-xl border-[1.5px] border-[#d9ac63] text-[#d9ac63] flex items-center justify-center
                 hover:text-[var(--color-bg)] hover:border-[var(--color-bg)] transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
           <rect x="3.5" y="3.5" width="17" height="17" rx="5"></rect>
@@ -298,7 +304,7 @@ const year = new Date().getFullYear();
       </a>
       <a href="https://www.facebook.com/LaRegenceMDM/" target="_blank" rel="noopener"
          aria-label="Facebook"
-         class="w-11 h-11 rounded-xl border-[1.5px] border-[#c9974a] text-[#c9974a] flex items-center justify-center
+         class="w-11 h-11 rounded-xl border-[1.5px] border-[#d9ac63] text-[#d9ac63] flex items-center justify-center
                 hover:text-[var(--color-bg)] hover:border-[var(--color-bg)] transition-colors">
         <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">
           <path d="M14 8.5h2.5V5H14c-2.2 0-3.5 1.5-3.5 3.6V11H8v3.4h2.5V21H14v-6.6h2.5l.5-3.4h-3V9.2c0-.4.3-.7.6-.7z"></path>
@@ -309,10 +315,10 @@ const year = new Date().getFullYear();
 
   <!-- BAS : mention + copyright -->
   <div class="flex-shrink-0 font-nour">
-    <p class="text-center text-[12px] font-semibold uppercase tracking-[0.22em] leading-loose text-[#c9974a]">
+    <p class="text-center text-[12px] font-semibold uppercase tracking-[0.22em] leading-loose text-[#d9ac63]">
       Bar<br />Restaurant<br />Brasserie
     </p>
-    <footer class="mt-8 w-full border-t border-[#c9974a]/60 py-5 text-center text-[10px] font-semibold uppercase tracking-[0.22em] text-[#c9974a]">
+    <footer class="mt-8 w-full border-t border-[#d9ac63]/60 py-5 text-center text-[12px] font-medium uppercase tracking-[0.12em] text-[#d9ac63]">
       © <span translate="no" class="notranslate">La Régence</span> {year}<br />
         <a href="/mentions-legales/" class="inline-block mt-1 hover:text-[var(--color-bg)] transition-colors">Mentions légales</a>
     </footer>

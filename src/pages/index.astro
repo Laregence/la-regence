@@ -61,6 +61,12 @@ const restaurantSchema = {
     "addressLocality": "Mont-de-Marsan",
     "addressCountry": "FR"
   },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 43.8913,
+    "longitude": -0.5016
+  },
+  "hasMap": "https://maps.google.com/?cid=16718329063437531493",
   "openingHoursSpecification": [
     {
       "@type": "OpeningHoursSpecification",
@@ -98,7 +104,7 @@ const restaurantSchema = {
     id="splash"
     class="fixed inset-0 z-50 bg-brand text-[var(--color-bg)]
            flex flex-col items-center justify-center
-           transform-gpu translate-y-0 transition-transform duration-[1800ms] ease-out"
+           transform-gpu translate-y-0 transition-transform duration-700 ease-out"
   >
     <div class="absolute left-0 right-0" style="top:90%; height:3px; background:#a3742c;"></div>
 
@@ -118,6 +124,14 @@ const restaurantSchema = {
       </p>
     </div>
   </div>
+
+  <script is:inline>
+    // Intro une seule fois par visite : retirée avant le premier affichage
+    try {
+      if (sessionStorage.getItem("regence-splash-seen")) document.getElementById("splash").remove();
+      sessionStorage.setItem("regence-splash-seen", "1");
+    } catch {}
+  </script>
 
   <!-- ========= CONTENU ========= -->
   <div id="page-wrap">
@@ -151,13 +165,13 @@ const restaurantSchema = {
 
         <p class="mt-6 text-[15px] tracking-[0.02em] text-[#3b4239]">
           Réservez votre table
-          <a href="/reservation/" class="font-semibold text-[var(--color-copper)]">en ligne</a>
+          <a href="/reservation/" class="font-semibold text-copper-ink">en ligne</a>
           ou au
-          <a href="tel:+33558859272" class="font-semibold text-[var(--color-copper)] whitespace-nowrap">05&nbsp;58&nbsp;85&nbsp;92&nbsp;72</a>
+          <a href="tel:+33558859272" class="font-semibold text-copper-ink whitespace-nowrap">05&nbsp;58&nbsp;85&nbsp;92&nbsp;72</a>
         </p>
 
-        <p class="mt-4 text-[13px] tracking-[0.06em] text-[#6b6b62]">
-          <span class="text-[var(--color-copper)] tracking-[0.12em]">★★★★★</span>&nbsp;
+        <p class="mt-4 text-[13px]  text-[#5f5f56]">
+          
           Avis Google ·
           <button type="button" class="js-open-reviews underline underline-offset-4">voir les avis</button>
         </p>
@@ -195,29 +209,29 @@ const restaurantSchema = {
         <div class="min-h-0 flex">
           <div class="w-full text-right font-nour flex flex-col justify-end pb-10 pr-8 xl:pr-14 pl-6 xl:pl-24">
 
-            <h2 class="text-[13px] font-semibold uppercase tracking-[0.22em] text-brand">
-              Restaurant brasserie · Mont-de-Marsan
+            <h2 class="text-[13px] font-semibold uppercase tracking-[0.12em] text-brand">
+              Restaurant brasserie · <span class="whitespace-nowrap">Mont-de-Marsan</span>
             </h2>
             <p translate="no" class="notranslate mt-2.5 font-limelight text-[44px] leading-none text-brand">
               LA RÉGENCE
             </p>
 
-            <p class="mt-6 text-[15px] leading-[1.75] tracking-[0.03em] text-[#3b4239]">
+            <p class="mt-6 text-[15px] leading-[1.75]  text-[#3b4239]">
               Au cœur de Mont-de-Marsan, là où le Midou et la Douze se rejoignent,
               <span translate="no" class="notranslate">La Régence</span> accueille les Montois depuis 1988.
               Une cuisine de brasserie généreuse, préparée sur place avec des produits frais&nbsp;:
               menu du jour le midi, tapas, cocktails et vins le soir, du lundi au samedi.
             </p>
 
-            <p class="mt-7 text-[15px] tracking-[0.03em] text-[#3b4239]">
+            <p class="mt-7 text-[15px]  text-[#3b4239]">
               Réservez votre table
-              <a href="/reservation/" class="font-semibold text-[var(--color-copper)] hover:text-brand transition-colors">en ligne</a>
+              <a href="/reservation/" class="font-semibold text-copper-ink hover:text-brand transition-colors">en ligne</a>
               ou au
-              <a href="tel:+33558859272" class="font-semibold text-[var(--color-copper)] hover:text-brand transition-colors whitespace-nowrap">05&nbsp;58&nbsp;85&nbsp;92&nbsp;72</a>
+              <a href="tel:+33558859272" class="font-semibold text-copper-ink hover:text-brand transition-colors whitespace-nowrap">05&nbsp;58&nbsp;85&nbsp;92&nbsp;72</a>
             </p>
 
-            <p class="mt-5 text-[13px] tracking-[0.06em] text-[#6b6b62]">
-              <span class="text-[var(--color-copper)] tracking-[0.12em]">★★★★★</span>&nbsp;
+            <p class="mt-5 text-[13px]  text-[#5f5f56]">
+              
               Avis Google ·
               <button type="button" class="js-open-reviews underline-offset-4 hover:underline hover:text-brand transition-colors">voir les avis</button>
             </p>
@@ -245,7 +259,7 @@ const restaurantSchema = {
                 type="button"
                 class="js-menu-thumb flex items-center gap-3 rounded-full
                        bg-[var(--color-bg)] border-[1.5px] border-[var(--color-copper)] py-2 pl-2 pr-5
-                       shadow-lg font-nour text-left hover:scale-105 transition"
+                       shadow-lg font-nour text-left hover:bg-white transition-colors"
                 data-img={menuImage}
                 aria-label={`Voir le menu du ${menuDate}`}
               >
@@ -255,7 +269,7 @@ const restaurantSchema = {
                   </svg>
                 </span>
                 <span>
-                  <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-copper)]">{menuDate}</span>
+                  <span class="block text-[12px] font-medium text-copper-ink">{menuDate}</span>
                   <span class="block text-sm font-semibold text-brand">Menu du jour</span>
                 </span>
               </button>
@@ -331,7 +345,7 @@ const restaurantSchema = {
       s.addEventListener('transitionend', () => s.remove(), { once: true });
     };
 
-    window.addEventListener('load', () => setTimeout(go, 1500));
+    window.addEventListener('load', () => setTimeout(go, 600));
   })();
 
   // Lightbox (multi-vignettes)
@@ -418,7 +432,7 @@ const restaurantSchema = {
           const card = make("article", "rounded-xl border border-brand/15 bg-[var(--color-bg)]/70 p-3");
 
           const author = make("p", "font-semibold text-slate-800", review.author?.name || "Utilisateur Google");
-          const starLine = make("div", "mt-1 text-[var(--color-copper)] tracking-wide text-sm", stars(review.rating));
+          const starLine = make("div", "mt-1 text-copper-ink tracking-wide text-sm", stars(review.rating));
           const body = make("p", "mt-2 text-sm leading-relaxed text-slate-700", review.text || "");
 
           card.append(author, starLine, body);

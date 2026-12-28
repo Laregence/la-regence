@@ -1,7 +1,7 @@
 ---
 // Pop-up "mise en avant" — contenu géré depuis /admin/mises-en-avant
 // Affiché une fois par session de navigation (forcer avec ?promo=1)
-const { delay = 3400 } = Astro.props;
+const { delay = 1600 } = Astro.props;
 ---
 
 <!-- Encart flottant : rouvre le pop-up -->
@@ -12,16 +12,15 @@ const { delay = 3400 } = Astro.props;
   class="fixed right-3 bottom-[7rem] md:right-6 md:bottom-6 z-[45] hidden items-center gap-3
          max-w-[14rem] rounded-full bg-[var(--color-bg)] pl-2 pr-5 py-2 shadow-lg
          border-[1.5px] border-[var(--color-copper)] text-left font-nour
-         opacity-0 translate-y-3 transition duration-300 hover:scale-105"
+         opacity-0 translate-y-3 transition duration-300 hover:bg-white"
 >
   <span class="relative shrink-0">
     <img id="promo-teaser-img" alt="" class="hidden w-9 h-9 rounded-full object-cover" />
     <span id="promo-teaser-icon" class="w-9 h-9 rounded-full bg-brand text-[#c9974a] text-base flex items-center justify-center">★</span>
-    <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[var(--color-copper)] animate-ping"></span>
     <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[var(--color-copper)]"></span>
   </span>
   <span class="min-w-0">
-    <span class="block text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--color-copper)]">En ce moment</span>
+    <span class="block text-[12px] font-medium text-copper-ink">En ce moment</span>
     <span id="promo-teaser-title" class="block text-sm font-semibold text-brand leading-tight line-clamp-1"></span>
   </span>
 </button>

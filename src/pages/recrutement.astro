@@ -8,7 +8,7 @@ const description = "Candidature spontanée à La Régence, bar-brasserie à Mon
 <SidebarLayout {title} {description} active="recrutement">
   <section class="min-h-screen w-full bg-[var(--color-bg)] px-6 py-10">
     <div class="max-w-3xl mx-auto text-left">
-      <h1 class="font-limelight text-5xl text-brand uppercase">
+      <h1 class="font-limelight text-4xl sm:text-5xl text-brand uppercase">
         Recrutement
       </h1>
 
@@ -39,13 +39,13 @@ const description = "Candidature spontanée à La Régence, bar-brasserie à Mon
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label>
-            <span class="text-sm uppercase text-slate-600">Prénom</span>
+            <span class="text-sm text-slate-600">Prénom</span>
             <input name="prenom" type="text" required
               class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-4 py-3" />
           </label>
 
           <label>
-            <span class="text-sm uppercase text-slate-600">Nom</span>
+            <span class="text-sm text-slate-600">Nom</span>
             <input name="nom" type="text" required
               class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-4 py-3" />
           </label>
@@ -53,20 +53,20 @@ const description = "Candidature spontanée à La Régence, bar-brasserie à Mon
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <label>
-            <span class="text-sm uppercase text-slate-600">Téléphone</span>
+            <span class="text-sm text-slate-600">Téléphone</span>
             <input name="telephone" type="tel" required
               class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-4 py-3" />
           </label>
 
           <label>
-            <span class="text-sm uppercase text-slate-600">Email</span>
+            <span class="text-sm text-slate-600">Email</span>
             <input name="email" type="email" required
               class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-4 py-3" />
           </label>
         </div>
 
         <label class="block">
-          <span class="text-sm uppercase text-slate-600">Poste recherché</span>
+          <span class="text-sm text-slate-600">Poste recherché</span>
           <select name="poste" required
             class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-4 py-3">
             <option value="">Choisir un poste</option>
@@ -80,14 +80,14 @@ const description = "Candidature spontanée à La Régence, bar-brasserie à Mon
         </label>
 
         <label class="block">
-          <span class="text-sm uppercase text-slate-600">Message</span>
+          <span class="text-sm text-slate-600">Message</span>
           <textarea name="message" rows="5"
             placeholder="Disponibilités, expérience, type de contrat recherché..."
             class="mt-1 w-full rounded-xl border border-brand/20 bg-white/70 px-4 py-3"></textarea>
         </label>
 
         <label class="block">
-          <span class="text-sm uppercase text-slate-600">CV / lettre de motivation</span>
+          <span class="text-sm text-slate-600">CV / lettre de motivation</span>
           <input
             name="document"
             type="file"
