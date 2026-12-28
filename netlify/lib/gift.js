@@ -1,4 +1,5 @@
 // Outils partagés pour les bons cadeaux (fonctions Netlify)
+import { EMAIL_EXPEDITEUR, EMAIL_RESTAURANT, REPLY_TO } from "./email.js";
 import crypto from "node:crypto";
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 
@@ -198,12 +199,12 @@ async function brevoSend(payload) {
   const res = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ replyTo: REPLY_TO, ...payload }),
   });
   if (!res.ok) throw new Error(`Brevo ${res.status} : ${await res.text()}`);
 }
 
-const SENDER = { name: "La Régence", email: "laregence.mdm@gmail.com" };
+const SENDER = { name: "La Régence", email: EMAIL_EXPEDITEUR };
 
 function emailLayout(inner) {
   return `
@@ -279,7 +280,7 @@ export async function sendVoucherEmails(bon, { notifyAdmin = true, onlyTo } = {}
   if (notifyAdmin) {
     sends.push(brevoSend({
       sender: { name: "La Régence Bons cadeaux", email: SENDER.email },
-      to: [{ email: process.env.ADMIN_EMAIL || SENDER.email, name: "La Régence" }],
+      to: [{ email: process.env.ADMIN_EMAIL || EMAIL_RESTAURANT, name: "La Régence" }],
       subject: `🎁 Nouveau bon cadeau vendu — ${montant} (${bon.code})`,
       htmlContent: `
         <h2>Nouveau bon cadeau vendu</h2>

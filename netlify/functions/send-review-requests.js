@@ -1,3 +1,5 @@
+import { EMAIL_EXPEDITEUR, REPLY_TO } from "../lib/email.js";
+
 const GOOGLE = { nom: "Google", url: "https://g.page/r/CWV5SKi0bwPoEBM/review" };
 const TRIPADVISOR = {
   nom: "TripAdvisor",
@@ -91,8 +93,9 @@ export async function handler(event) {
       const emailPayload = {
         sender: {
           name: "La Régence",
-          email: "laregence.mdm@gmail.com",
+          email: EMAIL_EXPEDITEUR,
         },
+        replyTo: REPLY_TO,
         to: [
           {
             email: reservation.email,

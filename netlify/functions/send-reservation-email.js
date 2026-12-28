@@ -1,3 +1,5 @@
+import { EMAIL_EXPEDITEUR, EMAIL_RESTAURANT, REPLY_TO } from "../lib/email.js";
+
 export async function handler(event) {
   if (event.httpMethod !== "POST") {
     return {
@@ -18,7 +20,7 @@ export async function handler(event) {
 
     const BREVO_API_KEY = process.env.BREVO_API_KEY;
     console.log("BREVO présent :", !!BREVO_API_KEY);
-    const ADMIN_EMAIL = process.env.ADMIN_EMAIL || "laregence.mdm@gmail.com";
+    const ADMIN_EMAIL = process.env.ADMIN_EMAIL || EMAIL_RESTAURANT;
 
     if (!BREVO_API_KEY) {
       return {
@@ -39,7 +41,7 @@ export async function handler(event) {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(email),
+        body: JSON.stringify({ replyTo: REPLY_TO, ...email }),
       });
 
       const result = await response.text();
@@ -88,7 +90,7 @@ function buildEmail(type, reservation, adminEmail) {
       {
         sender: {
           name: "La Régence Réservations",
-          email: "laregence.mdm@gmail.com",
+          email: EMAIL_EXPEDITEUR,
         },
         to: [
           {
@@ -139,7 +141,7 @@ function buildEmail(type, reservation, adminEmail) {
       {
         sender: {
           name: "La Régence",
-          email: "laregence.mdm@gmail.com",
+          email: EMAIL_EXPEDITEUR,
         },
         to: [
           {
@@ -181,7 +183,7 @@ Toute demande de salle spécifique reste soumise à disponibilité.
       {
         sender: {
           name: "La Régence",
-          email: "laregence.mdm@gmail.com",
+          email: EMAIL_EXPEDITEUR,
         },
         to: [
           {
@@ -222,7 +224,7 @@ Toute demande de salle spécifique reste soumise à disponibilité.
       {
         sender: {
           name: "La Régence",
-          email: "laregence.mdm@gmail.com",
+          email: EMAIL_EXPEDITEUR,
         },
         to: [
           {
