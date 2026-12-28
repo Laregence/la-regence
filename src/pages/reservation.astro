@@ -1,14 +1,14 @@
 ---
 import SidebarLayout from "../layouts/SidebarLayout.astro";
 
-const title = "Réservation — La Régence";
+const title = "Réserver une table à Mont-de-Marsan | La Régence";
 const description =
-  "Demande de réservation à La Régence, bar-brasserie à Mont-de-Marsan.";
+  "Réservez votre table à La Régence, restaurant brasserie au centre-ville de Mont-de-Marsan. Midi et soir, du lundi au samedi, en ligne ou au 05 58 85 92 72.";
 ---
 
 <SidebarLayout {title} {description} active="reservation">
   <section
-    class="min-h-screen w-full bg-[var(--color-bg)] px-5 py-6 md:px-6 md:py-3"
+    class="min-h-screen w-full bg-[var(--color-bg)] px-5 py-6 md:px-6 md:py-10"
   >
     <div class="max-w-4xl ml-auto text-right md:pr-8">
 
@@ -52,17 +52,17 @@ const description =
       <!-- FORMULAIRE -->
       <form
         id="reservation-form"
-        class="mt-5 md:mt-4 space-y-5 md:space-y-3 text-left"
+        class="mt-5 md:mt-8 space-y-5 text-left"
       >
 
         <!-- DATE / SERVICE / HEURE / PERSONNES -->
         <div
-          class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-2"
+          class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-4"
         >
 
           <!-- DATE -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Date
             </span>
 
@@ -82,7 +82,7 @@ const description =
 
           <!-- SERVICE -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Service
             </span>
 
@@ -101,7 +101,7 @@ const description =
 
           <!-- HEURE -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Heure
             </span>
 
@@ -120,7 +120,7 @@ const description =
 
           <!-- PERSONNES -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Nombre de personnes
             </span>
 
@@ -142,12 +142,12 @@ const description =
 
         <!-- SALLE + COMMENTAIRE -->
         <div
-          class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-2"
+          class="grid grid-cols-1 md:grid-cols-2 gap-x-4 gap-y-4 md:gap-y-4"
         >
 
           <!-- SALLE -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Préférence de salle
             </span>
 
@@ -177,7 +177,7 @@ const description =
 
           <!-- COMMENTAIRE -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Commentaire
             </span>
 
@@ -194,12 +194,12 @@ const description =
 
         <!-- COORDONNEES -->
         <div
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 md:gap-y-2"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-4 md:gap-y-4"
         >
 
           <!-- NOM -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Nom
             </span>
 
@@ -214,7 +214,7 @@ const description =
 
           <!-- PRENOM -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Prénom
             </span>
 
@@ -228,7 +228,7 @@ const description =
 
           <!-- TELEPHONE -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Téléphone
             </span>
 
@@ -243,7 +243,7 @@ const description =
 
           <!-- EMAIL -->
           <label class="block">
-            <span class="text-xs md:text-sm uppercase text-slate-600">
+            <span class="text-sm text-slate-600">
               Email
             </span>
 
@@ -277,9 +277,7 @@ const description =
             <span class="text-xs md:text-sm text-slate-700">
               J’accepte de recevoir occasionnellement par email les actualités
               et événements de
-              <span translate="no" class="notranslate">
-                La Régence
-              </span>.
+              <span translate="no" class="notranslate">La Régence</span>.
 
               <span class="block text-[11px] md:text-xs text-slate-500 mt-0.5">
                 Réveillon, Saint-Valentin, Fêtes de la Madeleine, concerts,
@@ -817,7 +815,7 @@ const description =
       ) {
 
         dateMessage.textContent =
-          "Les réservations sont ouvertes jusqu’à 2 ans à l’avance. Après, on préfère laisser un peu de suspense 😉";
+          "Les réservations sont ouvertes jusqu’à 2 ans à l’avance. Après, on préfère laisser un peu de suspense.";
 
 
         submitBtn.disabled = true;

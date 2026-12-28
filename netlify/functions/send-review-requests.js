@@ -85,12 +85,8 @@ export async function handler(event) {
       const brevoResult = await brevoResponse.text();
 
       if (!brevoResponse.ok) {
-        results.push({
-          id: reservation.id,
-          email: reservation.email,
-          success: false,
-          error: brevoResult,
-        });
+        console.error("Demande d'avis non envoyée :", reservation.id, brevoResult);
+        results.push({ success: false });
         continue;
       }
 
@@ -109,11 +105,10 @@ export async function handler(event) {
         }
       );
 
-      results.push({
-        id: reservation.id,
-        email: reservation.email,
-        success: updateResponse.ok,
-      });
+      if (!updateResponse.ok) {
+        console.error("Demande d'avis envoyée mais non enregistrée :", reservation.id);
+      }
+      results.push({ success: updateResponse.ok });
     }
 
     return {
@@ -123,7 +118,6 @@ export async function handler(event) {
         date: targetDate,
         found: reservations.length,
         sent: results.filter((r) => r.success).length,
-        results,
       }),
     };
   } catch (error) {
@@ -182,8 +176,8 @@ function buildReviewEmail({ prenomOuNom, googleReviewUrl }) {
           </p>
 
           <p style="font-size:16px;line-height:1.6;">
-            Si vous avez apprécié votre expérience, quelques secondes suffisent pour nous laisser un avis Google.
-            Votre retour nous aide énormément.
+            Quelques secondes suffisent pour partager votre expérience dans un avis Google.
+            Tous les retours nous aident à progresser.
           </p>
 
           <div style="text-align:center;margin:30px 0;">
