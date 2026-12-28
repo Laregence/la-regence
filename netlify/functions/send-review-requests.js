@@ -1,4 +1,11 @@
-const GOOGLE_REVIEW_URL = "https://g.page/r/CWV5SKi0bwPoEBM/review";
+const GOOGLE = { nom: "Google", url: "https://g.page/r/CWV5SKi0bwPoEBM/review" };
+const TRIPADVISOR = {
+  nom: "TripAdvisor",
+  url: "https://www.tripadvisor.fr/UserReviewEdit-g196513-d32841996-La_Regence-Mont_de_Marsan_Landes_Nouvelle_Aquitaine.html",
+};
+
+// Un seul lien par email, au hasard : 2/3 Google, 1/3 TripAdvisor
+const choisirSiteAvis = () => (Math.random() < 1 / 3 ? TRIPADVISOR : GOOGLE);
 
 export async function handler(event) {
   if (event.httpMethod !== "POST") {
@@ -68,7 +75,7 @@ export async function handler(event) {
         subject: "Merci de votre visite à La Régence",
         htmlContent: buildReviewEmail({
           prenomOuNom,
-          googleReviewUrl: GOOGLE_REVIEW_URL,
+          site: choisirSiteAvis(),
         }),
       };
 
@@ -156,7 +163,7 @@ function getYesterdayFranceDate() {
   return `${y}-${m}-${d}`;
 }
 
-function buildReviewEmail({ prenomOuNom, googleReviewUrl }) {
+function buildReviewEmail({ prenomOuNom, site }) {
   const bonjour = prenomOuNom ? `Bonjour ${prenomOuNom},` : "Bonjour,";
 
   return `
@@ -176,12 +183,12 @@ function buildReviewEmail({ prenomOuNom, googleReviewUrl }) {
           </p>
 
           <p style="font-size:16px;line-height:1.6;">
-            Quelques secondes suffisent pour partager votre expérience dans un avis Google.
+            Quelques secondes suffisent pour partager votre expérience dans un avis ${site.nom}.
             Tous les retours nous aident à progresser.
           </p>
 
           <div style="text-align:center;margin:30px 0;">
-            <a href="${googleReviewUrl}"
+            <a href="${site.url}"
               style="display:inline-block;background:#25471f;color:#ffffff;text-decoration:none;padding:15px 24px;border-radius:12px;font-weight:bold;font-size:16px;">
               Donner mon avis
             </a>
