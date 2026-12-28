@@ -29,10 +29,12 @@ export async function handler(event) {
       };
     }
 
-    const targetDate = getYesterdayFranceDate();
+    // 7 derniers jours, d'hier à J-7 : un envoi raté un matin est rattrapé le lendemain
+    const du = getFranceDate(7);
+    const au = getFranceDate(1);
 
     const reservationsResponse = await fetch(
-      `${supabaseUrl}/rest/v1/reservations?select=*&statut=eq.acceptee&avis_envoye=eq.false&date_service=eq.${targetDate}&email=not.is.null`,
+      `${supabaseUrl}/rest/v1/reservations?select=*&statut=eq.acceptee&avis_envoye=eq.false&date_service=gte.${du}&date_service=lte.${au}&email=not.is.null`,
       {
         headers: {
           apikey: supabaseSecretKey,
@@ -53,10 +55,35 @@ export async function handler(event) {
       };
     }
 
+    // Ne modifie la ligne que si elle est encore dans l'état inverse ; renvoie true si c'est fait
+    const marquerAvis = async (id, envoye) => {
+      const reponse = await fetch(
+        `${supabaseUrl}/rest/v1/reservations?id=eq.${id}&avis_envoye=eq.${!envoye}`,
+        {
+          method: "PATCH",
+          headers: {
+            apikey: supabaseSecretKey,
+            Authorization: `Bearer ${supabaseSecretKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+          },
+          body: JSON.stringify({ avis_envoye: envoye }),
+        }
+      );
+      return reponse.ok && (await reponse.json()).length === 1;
+    };
+
     const results = [];
 
     for (const reservation of reservations) {
       if (!reservation.email) continue;
+
+      // Marqué avant l'envoi : jamais deux emails au même client, même si la suite échoue
+      if (!(await marquerAvis(reservation.id, true))) {
+        console.error("Demande d'avis ignorée, marquage impossible :", reservation.id);
+        results.push({ success: false });
+        continue;
+      }
 
       const nomClient = `${reservation.prenom || ""} ${reservation.nom || ""}`.trim();
       const prenomOuNom = reservation.prenom || reservation.nom || "";
@@ -93,36 +120,22 @@ export async function handler(event) {
 
       if (!brevoResponse.ok) {
         console.error("Demande d'avis non envoyée :", reservation.id, brevoResult);
+        if (!(await marquerAvis(reservation.id, false))) {
+          console.error("Marquage non annulé :", reservation.id);
+        }
         results.push({ success: false });
         continue;
       }
 
-      const updateResponse = await fetch(
-        `${supabaseUrl}/rest/v1/reservations?id=eq.${reservation.id}`,
-        {
-          method: "PATCH",
-          headers: {
-            apikey: supabaseSecretKey,
-            Authorization: `Bearer ${supabaseSecretKey}`,
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            avis_envoye: true,
-          }),
-        }
-      );
-
-      if (!updateResponse.ok) {
-        console.error("Demande d'avis envoyée mais non enregistrée :", reservation.id);
-      }
-      results.push({ success: updateResponse.ok });
+      results.push({ success: true });
     }
 
     return {
       statusCode: 200,
       body: JSON.stringify({
         success: true,
-        date: targetDate,
+        du,
+        au,
         found: reservations.length,
         sent: results.filter((r) => r.success).length,
       }),
@@ -137,7 +150,7 @@ export async function handler(event) {
   }
 }
 
-function getYesterdayFranceDate() {
+function getFranceDate(joursAvant) {
   const now = new Date();
 
   const formatter = new Intl.DateTimeFormat("fr-FR", {
@@ -154,7 +167,7 @@ function getYesterdayFranceDate() {
     `${mapNow.year}-${mapNow.month}-${mapNow.day}T12:00:00`
   );
 
-  parisDate.setDate(parisDate.getDate() - 1);
+  parisDate.setDate(parisDate.getDate() - joursAvant);
 
   const y = parisDate.getFullYear();
   const m = String(parisDate.getMonth() + 1).padStart(2, "0");
