@@ -640,11 +640,18 @@ async function applyReservationUpdate(id, action, update) {
     .from("reservations")
     .update(update)
     .eq("id", id)
+    // Double clic ou deuxième appareil : déjà traitée, donc aucune ligne et pas de second email
+    .neq("statut", update.statut)
     .select()
-    .single();
+    .maybeSingle();
 
   if (error) {
     alert("Erreur : " + error.message);
+    return;
+  }
+
+  if (!data) {
+    await loadReservations();
     return;
   }
 
